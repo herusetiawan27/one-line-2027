@@ -19,6 +19,11 @@ const LINE =
 
 // A prediction with a spine has to be one sentence: a second sentence
 // would be a hedge, and a hedge is not a call. Refuse anything else.
+// The line carries exactly one full stop, and it closes the line.
+const stops = (LINE.match(/\./g) ?? []).length;
+if (stops !== 1 || !LINE.endsWith(".")) {
+  throw new Error("entry line must be exactly one sentence");
+}
 if (LINE.includes("\n") || LINE.length < 1 || LINE.length > 200) {
   throw new Error("entry line must be a single line of 1-200 characters");
 }
